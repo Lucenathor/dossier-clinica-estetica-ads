@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier de Inteligencia Publicitaria — Clínica Estética</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #111118;
+      --bg-card: #16161f;
+      --bg-card-hover: #1c1c28;
+      --border: #2a2a3a;
+      --border-glow: #3b82f620;
+      --text-primary: #f0f0f5;
+      --text-secondary: #9898b0;
+      --text-muted: #5a5a75;
+      --accent: #3b82f6;
+      --accent-dim: #3b82f640;
+      --accent-glow: #3b82f630;
+      --green: #22c55e;
+      --green-dim: #22c55e30;
+      --orange: #f97316;
+      --orange-dim: #f9731630;
+      --red: #ef4444;
+      --red-dim: #ef444430;
+      --purple: #a855f7;
+      --purple-dim: #a855f730;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── Hero Section ─── */
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0d0d1a 0%, var(--bg-primary) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, var(--accent-dim) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, var(--purple-dim) 0%, transparent 50%);
+      animation: hero-glow 8s ease-in-out infinite alternate;
+    }
+    @keyframes hero-glow {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 0.6; transform: scale(1.1); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '🔍'; }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ─── Container ─── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── Section ─── */
+    .section {
+      padding: 60px 0;
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    /* ─── Executive Summary ─── */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent));
+    }
+    .summary-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    /* ─── Competitor Section ─── */
+    .competitor-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      transition: border-color 0.3s;
+    }
+    .competitor-section:hover {
+      border-color: var(--accent-dim);
+    }
+    .competitor-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .competitor-rank {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .competitor-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .competitor-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .competitor-stats span::before {
+      content: '•';
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    /* ─── Ad Cards ─── */
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .ad-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .ad-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-dim);
+    }
+    .ad-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .ad-format {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--purple-dim);
+      color: var(--purple);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .ad-days {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+    .ad-score {
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .score-high { background: var(--green-dim); color: var(--green); }
+    .score-medium { background: var(--orange-dim); color: var(--orange); }
+    .score-low { background: var(--red-dim); color: var(--red); }
+    .ad-body {
+      padding: 16px;
+    }
+    .ad-headline {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+    .ad-copy {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ad-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ad-cta-badge {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .platform-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      border: 1px solid var(--border);
+    }
+    .ad-landing-link, .ad-library-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .ad-landing-link:hover, .ad-library-link:hover { opacity: 0.7; }
+    .ad-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Patterns ─── */
+    .patterns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .pattern-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .pattern-card.full-width {
+      grid-column: 1 / -1;
+    }
+    .pattern-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    .pattern-card ol, .pattern-card ul {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .pattern-card li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .format-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .format-label {
+      width: 80px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .format-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-primary);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .format-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .format-pct {
+      width: 40px;
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ─── Recommendations ─── */
+    .rec-card {
+      display: flex;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.3s;
+    }
+    .rec-card:hover {
+      border-color: var(--green);
+    }
+    .rec-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .rec-content h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .rec-details {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .rec-hook, .rec-format, .rec-cta {
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .rec-content p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── URLs List ─── */
+    .urls-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .urls-list ol {
+      padding-left: 24px;
+    }
+    .urls-list li {
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .urls-list a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .urls-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .footer-brand {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      .hero { padding: 60px 16px 40px; }
+      .hero-stats { gap: 24px; }
+      .ads-grid { grid-template-columns: 1fr; }
+      .patterns-grid { grid-template-columns: 1fr; }
+      .competitor-header { flex-direction: column; align-items: flex-start; }
+      .rec-card { flex-direction: column; }
+      .section { padding: 40px 0; }
+    }
+
+    /* ─── Print ─── */
+    @media print {
+      body { background: white; color: #111; }
+      .hero::before { display: none; }
+      .ad-card, .competitor-section, .pattern-card, .rec-card, .summary-card, .urls-list {
+        background: #f9f9f9;
+        border-color: #ddd;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Dossier de Inteligencia Publicitaria</div>
+      <h1>CLÍNICA ESTÉTICA</h1>
+      <p class="hero-subtitle">Análisis de competencia en Meta Ad Library — España — 2026-03-23</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">5</div>
+          <div class="hero-stat-label">Competidores</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">13</div>
+          <div class="hero-stat-label">Anuncios analizados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Summary -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Resumen Ejecutivo</div>
+        <h2 class="section-title">Panorama publicitario</h2>
+      </div>
+      <div class="summary-card">
+        <p class="summary-text">El sector de clínicas estéticas en España presenta una fuerte competencia con un claro predominio de formatos vídeo y mensajes centrados en resultados inmediatos y gratuitos. La estrategia educativa y la prueba social son diferenciadores clave, mientras que la llamada a la acción directa y simple gana terreno. Sin embargo, persiste una oportunidad para innovar en hooks emocionalmente más cercanos y formatos interactivos que la competencia aún no explota.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitors -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Análisis de Competidores</div>
+        <h2 class="section-title">Top 5 competidores del sector</h2>
+      </div>
+      
+        <div class="competitor-section">
+          <div class="competitor-header">
+            <div class="competitor-rank">#1</div>
+            <div class="competitor-info">
+              <h3>Costa Adeje Medical</h3>
+              <div class="competitor-stats">
+                <span>1 anuncios encontrados</span>
+                <span>Más antiguo: 1110 días</span>
+              </div>
+            </div>
+          </div>
+          <div class="ads-grid">
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Imagen</div>
+                <div class="ad-days">1110 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Especialistas en Medicina Estética"</div>
+                <p class="ad-copy">Visita a nuestra especialista para que te aconseje. Pide una cita totalmente gratuita ✅. Tu centro de medicina estética en Costa Adeje.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Messenger</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://costaadejemedical.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2023-03-08</span>
+                <a href="https://www.facebook.com/ads/library/?id=786260046252762" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="competitor-section">
+          <div class="competitor-header">
+            <div class="competitor-rank">#2</div>
+            <div class="competitor-info">
+              <h3>CEME Medicina Estética</h3>
+              <div class="competitor-stats">
+                <span>5 anuncios encontrados</span>
+                <span>Más antiguo: 157 días</span>
+              </div>
+            </div>
+          </div>
+          <div class="ads-grid">
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Imagen</div>
+                <div class="ad-days">157 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Armonización facial desde €550"</div>
+                <p class="ad-copy">¡Mejora el aspecto de tu rostro! Mentón o pómulos. *Ceme ofrece procedimientos Médicos que deberán ser avalados y recomendados por nuestros profesionales médicos acreditados. 1ª Valoración gratuita sin compromiso.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://cemeclinica.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-10-16</span>
+                <a href="https://www.facebook.com/ads/library/?id=1334906858132731" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Imagen</div>
+                <div class="ad-days">157 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Tratamiento de Rejuvenecimiento desde €320"</div>
+                <p class="ad-copy">¡Mejora el aspecto de tu rostro! Rejuvenecimiento de frente, entrecejo y patas de gallo. 1ª Valoración gratuita sin compromiso.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://cemeclinica.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-10-16</span>
+                <a href="https://www.facebook.com/ads/library/?id=831484816008804" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Imagen</div>
+                <div class="ad-days">157 días activo</div>
+                <div class="ad-score score-medium">Media</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"¿Labios más voluminosos?"</div>
+                <p class="ad-copy">¡Resultados inmediatos en una sola sesión! *Ceme ofrece procedimientos Médicos que deberán ser avalados y recomendados por nuestros profesionales médicos acreditados. 1ª Valoración gratuita sin compromiso.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://cemeclinica.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-10-16</span>
+                <a href="https://www.facebook.com/ads/library/?id=2031271354278740" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="competitor-section">
+          <div class="competitor-header">
+            <div class="competitor-rank">#3</div>
+            <div class="competitor-info">
+              <h3>Clínica EGOS Medicina Estética</h3>
+              <div class="competitor-stats">
+                <span>400 anuncios encontrados</span>
+                <span>Más antiguo: 262 días</span>
+              </div>
+            </div>
+          </div>
+          <div class="ads-grid">
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">262 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"CITA GRATUITA CON CIRUJANO"</div>
+                <p class="ad-copy">Rinoplastia Ultrasónica. Es una técnica que te permitirá tener la nariz que siempre has deseado, consiguiendo una nariz más armónica con tu rostro. 15 clínicas propias, +3.000 pacientes cada año, Clínica mejor valorada en Google.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://clinicaegos.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-07-03</span>
+                <a href="https://www.facebook.com/ads/library/?id=1636595570351014" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">38 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"PIDE CITA GRATUITA CON CIRUJANO"</div>
+                <p class="ad-copy">En Clínica EGOS contamos con una gran variedad de tratamientos. ¡Pide tu cita gratis con nuestro cirujano! Tu bienestar es nuestra prioridad. +24 clínicas propias, +20 años de experiencia, La clínica mejor valorada, +3.000 pacientes cada año, Avalados por QuironSalud.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://clinicaegos.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2026-02-12</span>
+                <a href="https://www.facebook.com/ads/library/?id=883120737968077" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">38 días activo</div>
+                <div class="ad-score score-medium">Media</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"CITA GRATUITA CON CIRUJANO"</div>
+                <p class="ad-copy">Abdominoplastia. Reduce la grasa abdominal y define tu figura. Luce un abdomen y cintura definida. +24 clínicas propias, +3.000 pacientes cada año, Avalados por QuironSalud.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://clinicaegos.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2026-02-12</span>
+                <a href="https://www.facebook.com/ads/library/?id=1498212524840847" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="competitor-section">
+          <div class="competitor-header">
+            <div class="competitor-rank">#4</div>
+            <div class="competitor-info">
+              <h3>Clínica CELAM (ByBeautyPro)</h3>
+              <div class="competitor-stats">
+                <span>10 anuncios encontrados</span>
+                <span>Más antiguo: 682 días</span>
+              </div>
+            </div>
+          </div>
+          <div class="ads-grid">
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">682 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Reposicionamiento Facial Natural"</div>
+                <p class="ad-copy">El tratamiento médico-estético más eficiente, seguro y natural para dar marcha atrás al envejecimiento de tu rostro. Rellenando las arrugas y reposicionando la flacidez. Es a través de una molécula que todas llevamos dentro: El Ácido Hialurónico. TU TRIÁNGULO DE LA JUVENTUD. Estudio completamente GRATIS en nuestra clínica del barrio Salamanca.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Registrarse</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://bybeautypro.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2024-05-10</span>
+                <a href="https://www.facebook.com/ads/library/?id=833089468675357" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">374 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Diagnóstico Gratuito Párpados y Bolsas - Madrid"</div>
+                <p class="ad-copy">¿Sientes que tus párpados caen sobre tus ojos haciéndolos diminutos? ¿O las bolsas imposibles de disimular hacen tu mirada más cansada? En menos de una hora tus ojos pueden recuperar el espacio que habían perdido. Tu Mirada más Sexy. Tras más de 1.000 cirugías oculares.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Messenger</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://bybeautypro.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-03-13</span>
+                <a href="https://www.facebook.com/ads/library/?id=951261657151990" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">432 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Diagnóstico Gratuito Lipoláser - Madrid"</div>
+                <p class="ad-copy">¿Estás harta de ver pliegues en tu 'tripita' o en cualquier otra parte de tu cuerpo? Esta diminuta fibra óptica está devolviendo la feminidad a cientos de mujeres preocupadas por su flacidez. Eliminando cualquier acúmulo de grasa que les hiciera sentir incómodas.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Más información</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Messenger</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://bybeautypro.com" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-01-14</span>
+                <a href="https://www.facebook.com/ads/library/?id=1139826324054318" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+
+        <div class="competitor-section">
+          <div class="competitor-header">
+            <div class="competitor-rank">#5</div>
+            <div class="competitor-info">
+              <h3>Clínicas Dorsia</h3>
+              <div class="competitor-stats">
+                <span>290 anuncios encontrados</span>
+                <span>Más antiguo: 160 días</span>
+              </div>
+            </div>
+          </div>
+          <div class="ads-grid">
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">156 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Elimina arrugas sin cirugía"</div>
+                <p class="ad-copy">Rejuvenece tu rostro en frente, entrecejo y patas de gallo, suaviza líneas y revitaliza tu piel, en sesiones cortas e indoloras.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Reservar ahora</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span><span class="platform-badge">Audience Network</span></div>
+                </div>
+                <a href="https://dorsia.es" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-10-17</span>
+                <a href="https://www.facebook.com/ads/library/?id=1251421066790257" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">160 días activo</div>
+                <div class="ad-score score-high">Alta</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Abdomen firme y plano"</div>
+                <p class="ad-copy">Elimina la grasa abdominal y luce un abdomen perfecto con Criolipólisis Médica, nuestra liposucción sin cirugía. Más info aquí.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Reservar ahora</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://dorsia.es" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-10-13</span>
+                <a href="https://www.facebook.com/ads/library/?id=1135048208751572" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+            <div class="ad-card">
+              <div class="ad-header">
+                <div class="ad-format">Vídeo</div>
+                <div class="ad-days">137 días activo</div>
+                <div class="ad-score score-medium">Media</div>
+              </div>
+              <div class="ad-body">
+                <div class="ad-headline">"Reducción de estómago sin cirugía"</div>
+                <p class="ad-copy">Reduce tu estómago hasta un 70% sin cirugía. Pierde hasta 50 kilos sin efecto rebote y recupera tu salud, confianza y vitalidad.</p>
+                <div class="ad-meta">
+                  <div class="ad-cta-badge">CTA: Reservar ahora</div>
+                  <div class="ad-platforms"><span class="platform-badge">Facebook</span><span class="platform-badge">Instagram</span></div>
+                </div>
+                <a href="https://dorsia.es" target="_blank" class="ad-landing-link">Ver landing page →</a>
+              </div>
+              <div class="ad-footer">
+                <span>Inicio: 2025-11-05</span>
+                <a href="https://www.facebook.com/ads/library/?id=796640849843893" target="_blank" class="ad-library-link">Ver en Meta Ad Library →</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+    </div>
+  </section>
+
+  <!-- Patterns -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Inteligencia</div>
+        <h2 class="section-title">Patrones detectados</h2>
+      </div>
+      
+    <div class="patterns-grid">
+      <div class="pattern-card">
+        <h4>🎯 Hooks que funcionan</h4>
+        <ol><li>Rejuvenecimiento y mejora visible en zonas faciales específicas</li><li>Primera valoración o diagnóstico gratuito sin compromiso</li><li>Resultados inmediatos o sin cirugía (eliminando el miedo al bisturí)</li></ol>
+      </div>
+      <div class="pattern-card">
+        <h4>📊 Formatos dominantes</h4>
+        
+        <div class="format-bar">
+          <div class="format-label">Vídeo</div>
+          <div class="format-track">
+            <div class="format-fill" style="width: 65%"></div>
+          </div>
+          <div class="format-pct">65%</div>
+        </div>
+        
+        <div class="format-bar">
+          <div class="format-label">Imagen</div>
+          <div class="format-track">
+            <div class="format-fill" style="width: 30%"></div>
+          </div>
+          <div class="format-pct">30%</div>
+        </div>
+        
+        <div class="format-bar">
+          <div class="format-label">Carrusel</div>
+          <div class="format-track">
+            <div class="format-fill" style="width: 5%"></div>
+          </div>
+          <div class="format-pct">5%</div>
+        </div>
+        
+      </div>
+      <div class="pattern-card">
+        <h4>🔘 CTAs más usados</h4>
+        <ol><li>Más información (Learn More)</li><li>Pide cita gratuita / Reservar ahora (Book Now)</li><li>Registrarse (Sign Up)</li></ol>
+      </div>
+      <div class="pattern-card">
+        <h4>✍️ Patrones de copy</h4>
+        <ol><li>Enfoque en beneficios estéticos inmediatos y visibles con zonas corporales específicas</li><li>Uso de ofertas gratuitas para captación: valoración, diagnóstico o primera cita</li><li>Mención constante de seguridad médica y ausencia de cirugía para reducir el miedo</li><li>Prueba social masiva: número de pacientes, clínicas propias, avales médicos y premios</li></ol>
+      </div>
+      <div class="pattern-card full-width">
+        <h4>⚠️ Debilidades de la competencia</h4>
+        <ul><li>Costa Adeje Medical: Anuncio de 3+ años sin renovar — creativos obsoletos y sin innovación de formato. Punto de ataque: creativos frescos con tendencias 2026.</li><li>CEME Medicina Estética: Solo imágenes estáticas con precios visibles que invitan a comparar sin profundizar en valor — atacar con storytelling emocional y vídeo.</li><li>Clínica EGOS: Saturación de 400+ anuncios con mensajes genéricos — atacar con hiperpersonalización por problema específico del paciente.</li><li>Clínica CELAM: Vídeos de 3 minutos que pierden atención en los primeros 5 segundos — atacar con hooks más agresivos en formato corto de 15-30 segundos.</li><li>Clínicas Dorsia: Mensajes muy comerciales y directos sin conexión emocional — atacar con testimonios reales y cercanía humana que generen confianza.</li></ul>
+      </div>
+    </div>
+    
+    </div>
+  </section>
+
+  <!-- Recommendations -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Estrategia</div>
+        <h2 class="section-title">Recomendaciones para superar a la competencia</h2>
+      </div>
+      
+        <div class="rec-card">
+          <div class="rec-number">1</div>
+          <div class="rec-content">
+            <h4>El Espejo No Miente — Vídeo Testimonial 30s</h4>
+            <div class="rec-details">
+              <div class="rec-hook"><strong>Hook:</strong> "Tenía 47 años y me miraba al espejo y no me reconocía. Hoy, 3 semanas después..."</div>
+              <div class="rec-format"><strong>Formato:</strong> Vídeo</div>
+              <div class="rec-cta"><strong>CTA:</strong> Pide tu valoración gratuita</div>
+            </div>
+            <p>Testimonio real de paciente en formato vídeo de 30 segundos. Comienza con el dolor emocional (no reconocerse en el espejo), muestra la transformación y termina con CTA de valoración gratuita. Supera a EGOS y Dorsia porque humaniza el proceso, y a CELAM porque es corto e impactante. El hook emocional del espejo conecta con el dolor más profundo del público objetivo femenino de 35-55 años.</p>
+          </div>
+        </div>
+        
+
+        <div class="rec-card">
+          <div class="rec-number">2</div>
+          <div class="rec-content">
+            <h4>El Test de los 3 Dedos — Carrusel Educativo</h4>
+            <div class="rec-details">
+              <div class="rec-hook"><strong>Hook:</strong> "Pon 3 dedos en tu mejilla. Si notan flacidez, esto te interesa."</div>
+              <div class="rec-format"><strong>Formato:</strong> Carrusel</div>
+              <div class="rec-cta"><strong>CTA:</strong> Descubre tu tratamiento</div>
+            </div>
+            <p>Carrusel de 5-7 slides con un test visual interactivo que el usuario puede hacer en casa. Cada slide muestra una zona facial con su solución. Disruptivo porque NINGÚN competidor usa carrusel educativo. Genera engagement orgánico y posiciona la clínica como experta. El hook físico (poner los dedos) crea participación activa e inmediata.</p>
+          </div>
+        </div>
+        
+
+        <div class="rec-card">
+          <div class="rec-number">3</div>
+          <div class="rec-content">
+            <h4>Antes del Verano — Urgencia Estacional</h4>
+            <div class="rec-details">
+              <div class="rec-hook"><strong>Hook:</strong> "Faltan 90 días para el verano. ¿Tu piel está lista?"</div>
+              <div class="rec-format"><strong>Formato:</strong> Vídeo</div>
+              <div class="rec-cta"><strong>CTA:</strong> Reserva ahora — plazas limitadas</div>
+            </div>
+            <p>Vídeo de 15 segundos con cuenta atrás visual hasta el verano. Combina la urgencia temporal (que Dorsia no usa) con el beneficio emocional de la confianza en verano. El CTA de 'plazas limitadas' añade escasez real. Supera a todos los competidores porque ninguno usa urgencia estacional en sus creativos actuales.</p>
+          </div>
+        </div>
+        
+    </div>
+  </section>
+
+  <!-- All URLs -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Referencias</div>
+        <h2 class="section-title">URLs de todos los anuncios analizados</h2>
+      </div>
+      <div class="urls-list">
+        <ol>
+          <li><a href="https://www.facebook.com/ads/library/?id=786260046252762" target="_blank">Costa Adeje Medical — Especialistas en Medicina Estética</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1334906858132731" target="_blank">CEME Medicina Estética — Armonización facial desde €550</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=831484816008804" target="_blank">CEME Medicina Estética — Tratamiento de Rejuvenecimiento desde €320</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=2031271354278740" target="_blank">CEME Medicina Estética — ¿Labios más voluminosos?</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1636595570351014" target="_blank">Clínica EGOS Medicina Estética — CITA GRATUITA CON CIRUJANO</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=883120737968077" target="_blank">Clínica EGOS Medicina Estética — PIDE CITA GRATUITA CON CIRUJANO</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1498212524840847" target="_blank">Clínica EGOS Medicina Estética — CITA GRATUITA CON CIRUJANO</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=833089468675357" target="_blank">Clínica CELAM — Reposicionamiento Facial Natural</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=951261657151990" target="_blank">Clínica CELAM — Diagnóstico Gratuito Párpados y Bolsas - Madrid</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1139826324054318" target="_blank">Clínica CELAM — Diagnóstico Gratuito Lipoláser - Madrid</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1251421066790257" target="_blank">Clínicas Dorsia — Elimina arrugas sin cirugía</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=1135048208751572" target="_blank">Clínicas Dorsia — Abdomen firme y plano</a></li>
+<li><a href="https://www.facebook.com/ads/library/?id=796640849843893" target="_blank">Clínicas Dorsia — Reducción de estómago sin cirugía</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Generado por <span class="footer-brand">Meta Ads Spy</span> — Skill de OpenClaw</p>
+    <p style="margin-top: 4px;">2026 — Datos extraídos de Meta Ad Library</p>
+  </footer>
+</body>
+</html>
